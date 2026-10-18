@@ -12,13 +12,15 @@ const DATA_URL = (name) => `./data/${name}.json?v=${Date.now()}`;
 
 /* --- Cores (mesma identidade do hub) --- */
 const C = {
-  prev: "#38424B",   /* grafite — Previsto */
-  real: "#E20613",   /* vermelho ENAEX — Realizado */
-  match: "#1f6feb",  /* azul — plano casado */
+  ink: "#3C3F44",
+  prev: "#3C3F44",   /* grafite — Previsto */
+  real: "#B5121B",   /* vermelho ENAEX — Realizado */
+  match: "#8A8F96",  /* cinza médio — plano casado */
+  axis: "#C4C7CC",
   ok: "#107c10",
   amber: "#c47b00",
-  text: "#6c747b",
-  grid: "rgba(56,66,75,0.08)",
+  text: "#8A8F96",
+  grid: "rgba(0,0,0,0)",
 };
 
 /* --- Aspectos comparáveis entre as duas bases.
@@ -363,8 +365,8 @@ let charts = {};
 let miniCharts = [];
 
 const baseScales = (unit) => ({
-  x: { grid: { color: C.grid }, ticks: { color: C.text, maxRotation: 0, autoSkipPadding: 16 } },
-  y: { grid: { color: C.grid }, ticks: { color: C.text }, title: { display: !!unit, text: unit, color: C.text, font: { size: 10 } } },
+  x: { grid: { color: C.grid }, border: { color: C.axis }, ticks: { color: C.text, maxRotation: 0, autoSkipPadding: 16 } },
+  y: { grid: { color: C.grid }, border: { color: C.axis }, ticks: { color: C.text }, title: { display: !!unit, text: unit, color: C.text, font: { size: 10 } } },
 });
 const lineDataset = (label, data, color) => ({
   label, data, borderColor: color, backgroundColor: color + "22",
@@ -423,8 +425,8 @@ function renderParity() {
     type: "scatter",
     data: {
       datasets: [
-        { label: "Planos casados", data: pts, backgroundColor: "rgba(31,111,235,0.55)", borderColor: C.match, pointRadius: 3.5, pointHoverRadius: 5 },
-        { label: "y = x (previsão perfeita)", data: [{ x: 0, y: 0 }, { x: top, y: top }], showLine: true, fill: false, borderColor: C.match, borderWidth: 1.4, borderDash: [5, 4], pointRadius: 0 },
+        { label: "Planos casados", data: pts, backgroundColor: "rgba(138,143,150,0.7)", borderColor: C.match, pointRadius: 3.5, pointHoverRadius: 5 },
+        { label: "y = x (previsão perfeita)", data: [{ x: 0, y: 0 }, { x: top, y: top }], showLine: true, fill: false, borderColor: C.ink, borderWidth: 1.4, borderDash: [5, 4], pointRadius: 0 },
       ],
     },
     options: {
@@ -434,8 +436,8 @@ function renderParity() {
         tooltip: { callbacks: { label: (it) => `Plano ${it.raw.plano} · ${a.label}: ${fmtNum(it.raw.y, a.dec)} (real) × ${fmtNum(it.raw.x, a.dec)} (prev)` } },
       },
       scales: {
-        x: { min: 0, max: top, title: { display: true, text: `Previsto (${a.unit})`, color: C.text, font: { size: 10 } }, grid: { color: C.grid }, ticks: { color: C.text } },
-        y: { min: 0, max: top, title: { display: true, text: `Realizado (${a.unit})`, color: C.text, font: { size: 10 } }, grid: { color: C.grid }, ticks: { color: C.text } },
+        x: { min: 0, max: top, title: { display: true, text: `Previsto (${a.unit})`, color: C.text, font: { size: 10 } }, grid: { color: C.grid }, border: { color: C.axis }, ticks: { color: C.text } },
+        y: { min: 0, max: top, title: { display: true, text: `Realizado (${a.unit})`, color: C.text, font: { size: 10 } }, grid: { color: C.grid }, border: { color: C.axis }, ticks: { color: C.text } },
       },
     },
   });
@@ -555,7 +557,7 @@ function renderMinis() {
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: (it) => `${it.dataset.label === "P" ? "Previsto" : "Realizado"}: ${a.agg === "sum" ? fmtInt(it.raw) : fmtNum(it.raw, a.dec)} ${a.unit}` } } },
         scales: {
           x: { grid: { display: false }, ticks: { color: C.text, maxRotation: 0, autoSkipPadding: 18, font: { size: 9 } } },
-          y: { grid: { color: C.grid }, ticks: { color: C.text, font: { size: 9 }, maxTicksLimit: 4 } },
+          y: { grid: { color: C.grid }, border: { color: C.axis }, ticks: { color: C.text, font: { size: 9 }, maxTicksLimit: 4 } },
         },
       },
     });
@@ -826,7 +828,7 @@ function refreshWhenResumed() {
 Chart.defaults.font.family = '"Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif';
 Chart.defaults.font.size = 11;
 Chart.defaults.color = C.text;
-Chart.defaults.borderColor = C.grid;
+Chart.defaults.borderColor = C.axis;
 
 document.addEventListener("DOMContentLoaded", () => {
   bindEvents();
