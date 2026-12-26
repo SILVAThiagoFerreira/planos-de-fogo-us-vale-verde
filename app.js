@@ -307,7 +307,9 @@ function aggAspect(records, aspect) {
 }
 function unionMonthKeys(a, b) {
   const keys = new Set([...a.keys(), ...b.keys()]);
-  return [...keys].sort();
+  const sorted = [...keys].sort();
+  const year = document.getElementById("filter-year")?.value || "";
+  return /^\d{4}$/.test(year) ? sorted : sorted.slice(-12);
 }
 const monthLabel = (k) => {
   const [y, mm] = k.split("-");

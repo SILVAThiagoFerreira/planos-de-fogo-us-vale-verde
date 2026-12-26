@@ -8,6 +8,7 @@
   <meta name="description" content="Planos de Fogo do desmonte — comparação do planejado (Previsto) com o executado (Realizado): séries temporais por aspecto, precisão do plano, tabela e filtros. US Vale Verde.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./ob-std.css?v=1">
 </head>
 <body>
   <header class="topbar">
@@ -19,8 +20,8 @@
   <main class="page">
     <section class="page-head">
       <div class="page-head__title">
-        <h1>Desmonte Previsto e Realizado</h1>
         <p class="eyebrow">Planos de fogo · previsto × realizado · US Vale Verde</p>
+        <h1>Desmonte Previsto e Realizado</h1>
       </div>
       <div class="filters">
         <label class="filter">
@@ -86,6 +87,8 @@
         <p class="kpi__sub">t consumidas (realizado)</p>
       </div>
     </section>
+
+    <p class="eyebrow" style="text-transform:none;letter-spacing:0">Gráficos mensais: últimos 12 meses. Selecione um ano no filtro para ver outro período.</p>
 
     <section class="chart-stack">
       <div class="chart-block">
@@ -181,6 +184,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=padrao-1"></script>
+  <script src="./ob-std.js?v=1"></script>
 </body>
 </html>
